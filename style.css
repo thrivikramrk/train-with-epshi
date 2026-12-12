@@ -274,3 +274,8 @@ footer svg{transform:rotate(-90deg);color:var(--gold)}
   .pinned #training figure img{width:100%;height:calc(100% + (100svh - 100%) * var(--spread,0))}
   .pinned .options{transform:translateY(calc(58svh * var(--spread,0)))}
 }
+summary,.number,.line{scroll-margin-block:90px 20px}
+@media(max-height:640px) and (orientation:landscape){
+  :root{scroll-padding-top:65px}
+  summary{scroll-margin-block:8px 16px}
+}

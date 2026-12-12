@@ -5,7 +5,7 @@ const root=document.documentElement;
 const header=$('header'), menu=$('#menu'), links=all('nav a');
 const hero=$('#top'), image=$('.hero-image img'), intro=$('.intro');
 const path=$('.path'), coach=$('#coach'), copy=$('.coach-copy'), plate=$('#plate');
-const options=$('#training'), contact=$('#contact'), closing=$('.contact-image img');
+const options=$('#training'), optionText=$('.options'), contact=$('#contact'), closing=$('.contact-image img');
 const motion=matchMedia('(prefers-reduced-motion:no-preference)');
 const portrait=matchMedia('(max-aspect-ratio:1/1)');
 const mouse=matchMedia('(pointer:fine)');
@@ -131,6 +131,7 @@ function render(time,force){
   if(force && pinned)options.style.setProperty('--spread',(1-smooth(.61,.96,t)).toFixed(5));
   coach.inert=pinned && t>.4;
   options.inert=pinned && t<.87;
+  optionText.style.visibility=pinned && t<.61?'hidden':'visible';
   coach.style.visibility=past?'hidden':'visible';
   if(!past && y+innerHeight>=start-45 && y<=start+h+distance){
     const entry=pinned?smooth(-.91,-.02,(y-start)/innerHeight):1;
