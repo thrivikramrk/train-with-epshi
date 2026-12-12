@@ -80,11 +80,19 @@ h1 span:first-child{color:var(--paper)}
 .coach-copy p{max-width:38ch}
 .coach-copy .line{color:var(--gold);margin-top:1.9em}
 #plate{position:absolute;inset:0;pointer-events:none;z-index:2}
-.pinned .stage{position:sticky;top:0;height:100svh;isolation:isolate}
+/* Follow the visible screen as mobile browser controls retract. Keep the
+   scroll distance below stable so resizing doesn't advance the animation. */
+.pinned .stage{
+  --stage-height:var(--visible-height,100vh);
+  position:sticky;top:0;height:var(--stage-height);isolation:isolate
+}
+@supports(height:100dvh){
+  .pinned .stage{--stage-height:max(100dvh,var(--visible-height,0px))}
+}
 .pinned .path:after{content:"";display:block;height:112svh}
 .pinned .path{margin-bottom:var(--extra,0px)}
 .pinned #coach{height:100%;min-height:0;position:absolute;inset:0;z-index:3;overflow:hidden}
-.pinned #training{position:relative}
+.pinned #training{position:relative;min-height:var(--stage-height)}
 .pinned #coach{background:none}
 /* Training and enquiries */
 #training{background:var(--paper);color:var(--ink);display:grid;grid-template-columns:46% 54%;min-height:100svh}
@@ -167,7 +175,8 @@ footer svg{transform:rotate(-90deg);color:var(--gold)}
   .coach-copy p{max-width:44ch}
   .coach-copy .line{margin-top:1.18em}
   #training{display:flex;flex-direction:column}
-  figure{width:100%;height:clamp(300px,44svh,550px)}
+  #training{--photo-height:clamp(300px,44svh,550px)}
+  figure{width:100%;height:var(--photo-height)}
   figure img{object-position:50% 39%}
   .options{align-self:stretch;padding:max(44px,5svh) var(--side) max(64px,7svh)}
   .options h2{font-size:min(10.9vw,7svh)}
@@ -271,8 +280,9 @@ footer svg{transform:rotate(-90deg);color:var(--gold)}
   .pinned .options{transform:translateX(calc(57vw * var(--spread,0)))}
 }
 @media(max-aspect-ratio:1/1){
-  .pinned #training figure img{width:100%;height:calc(100% + (100svh - 100%) * var(--spread,0))}
-  .pinned .options{transform:translateY(calc(58svh * var(--spread,0)))}
+  .pinned #training{--reveal:calc((var(--stage-height) - var(--photo-height)) * var(--spread,0))}
+  .pinned #training figure img{width:100%;height:calc(100% + var(--reveal))}
+  .pinned .options{transform:translateY(var(--reveal))}
 }
 summary,.number,.line{scroll-margin-block:90px 20px}
 @media(max-height:640px) and (orientation:landscape){

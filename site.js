@@ -38,6 +38,9 @@ document.addEventListener('keydown',e=>{
 // Native scrolling everywhere except for the short shared stage. Its first
 // frame holds the coach, and its last frame releases the ordinary options list.
 function measure(){
+  const viewport=window.visualViewport;
+  const visible=viewport?.scale===1?Math.max(innerHeight,viewport.height):innerHeight;
+  path.style.setProperty('--visible-height',Math.ceil(visible)+'px');
   const w=root.clientWidth, h=coach.offsetHeight;
   const tall=portrait.matches;
   const start=path.offsetTop;
@@ -267,11 +270,18 @@ settings.forEach(row=>{
     wa.href=expand?generic.split('?')[0]+'?text='+encodeURIComponent('Hi Elite Kinetics, I’m interested in '+summary.textContent.toLowerCase()+' with Epshiba. Could you tell me more?'):generic;
   };
 });
-let oldWidth=innerWidth;
-window.addEventListener('resize',()=>{
-  if(oldWidth!==innerWidth){oldWidth=innerWidth;configure()}
-  else measure();
-});
+let oldWidth=innerWidth, resizeFrame;
+function resize(){
+  if(resizeFrame)return;
+  resizeFrame=requestAnimationFrame(()=>{
+    resizeFrame=0;
+    if(oldWidth!==innerWidth){oldWidth=innerWidth;configure()}
+    else measure();
+  });
+}
+window.addEventListener('resize',resize);
+window.visualViewport?.addEventListener('resize',resize);
+new ResizeObserver(resize).observe($('.stage'));
 motion.onchange=mouse.onchange=portrait.onchange=configure;
 configure();
 document.fonts.ready.then(()=>{
