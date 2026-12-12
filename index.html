@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0c0b">
+  <meta name="theme-color" content="#061921">
   <title>Train With Epshi — Personal Training in Coimbatore &amp; Online</title>
   <meta name="description" content="Personal training with Epshiba from Elite Kinetics. Train at home, in your gym or outdoors in Coimbatore, or meet online from anywhere.">
   <meta property="og:title" content="Train With Epshi by Elite Kinetics">
@@ -16,96 +16,112 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="a.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="brush.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="m.woff2">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="lenis.min.js"></script>
-  <script defer src="site.js"></script>
+  <script defer src="plate.js"></script>
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12H21M13 4L21 12L13 20"/></symbol>
     <symbol id="phone" viewBox="0 0 24 24"><path d="M4 3h4l2 5-2.5 2.5a15 15 0 0 0 6 6L16 14l5 2v4a2 2 0 0 1-2 2A19 19 0 0 1 2 5a2 2 0 0 1 2-2Z"/></symbol>
   </svg>
-  <a class="skip" href="#coach">Skip to coaching</a>
+  <a class="skip" href="#contact">Skip to contact</a>
   <header>
-    <a class="brand" href="#top" aria-label="Elite Kinetics home"><img width="60" height="30" src="mark.svg" alt=""><span>Elite<br>Kinetics</span></a>
-    <button aria-label="Toggle navigation" aria-controls="links" aria-expanded="false" id="menu"></button>
-    <nav id="links" aria-label="Main"><a href="#coach">Your coach</a><a href="#training">Training</a><a href="#process">How it works</a></nav>
+    <a href="#top" class="brand" aria-label="Elite Kinetics home"><img width="60" height="30" src="mark.svg?v=2" alt=""><span>Elite<br>Kinetics</span></a>
+    <button id="menu" aria-label="Toggle navigation" aria-controls="links" aria-expanded="false"></button>
+    <nav id="links" aria-label="Main">
+      <a href="#coach">Your coach</a>
+      <a href="#training">Training</a>
+      <a href="#process">First session</a>
+    </nav>
     <a class="pill" href="#contact">Get in touch <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </header>
   <main>
-    <section id="top" aria-label="Train with Epshi">
-      <div class="photos">
-        <img class="on" src="ropes.webp" alt="" fetchpriority="high">
-        <img src="strength.webp" alt="" fetchpriority="low">
-        <img src="barbell.webp" alt="" fetchpriority="low">
-      </div>
-      <div class="intro">
+    <section id="top" tabindex="-1" aria-labelledby="intro-title">
+      <div class="photo"><img src="dawn.webp" alt="" fetchpriority="high"></div>
+      <div class="copy">
         <small>Personal training by Elite Kinetics</small>
-        <h1><span><em>Train with</em></span> <span><em>Epshi.</em></span></h1>
-        <p>One-on-one coaching with Epshiba.<br>In Coimbatore and online, wherever you train.</p>
-        <a class="pill solid" href="#contact">Start training <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="rail">
-        <a href="#coach"><svg aria-hidden="true"><use href="#arrow"/></svg>Scroll to explore</a>
-        <div aria-live="polite" aria-atomic="true"><b>01</b><i></i>03</div>
-        <button aria-label="Previous photograph"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        <button aria-label="Next photograph"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-      </div>
-    </section>
-
-    <section id="coach">
-      <figure><img loading="lazy" src="chalk.webp" alt="An athlete clapping chalk onto her hands before a lift"></figure>
-      <article>
-        <small>Your coach</small>
-        <h2>Move better.<br>Live stronger.</h2>
-        <p>I’m Epshiba, a fitness coach at Elite Kinetics. Maybe you want to feel stronger on the stairs. Maybe you’re ready to add another plate to the bar.</p>
-        <p>We’ll start with what you want to do, then build a routine around your week, your space and the equipment you have.</p>
-        <a class="line" href="#training">Explore training options <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </article>
-    </section>
-
-    <section id="training">
-      <small>Training options</small>
-      <h2>Where we train<span>.</span></h2>
-      <div class="split">
-        <div id="choices">
-          <details open><summary>Online training</summary><div><p>Join a live video session from anywhere. Set your camera where I can see your form and we’ll work through each movement together.</p></div></details>
-          <details><summary>Home training</summary><div><p>I’ll come to your home in Coimbatore. A little floor space is enough to get started with bodyweight exercises.</p></div></details>
-          <details><summary>Apartment gym</summary><div><p>Meet me in your building’s gym. We’ll put together a routine you can repeat with the machines and weights downstairs.</p></div></details>
-          <details><summary>Commercial gym</summary><div><p>Train at your preferred gym. We’ll work on technique and build up the weight at your pace. Check that your gym allows outside trainers.</p></div></details>
-          <details><summary>Outdoor training</summary><div><p>Prefer fresh air? Let’s pick a spot in Coimbatore for a mix of strength work and conditioning outdoors.</p></div></details>
+        <h1 id="intro-title"><span>Train with</span> <em>Epshi</em></h1>
+        <p>One-on-one coaching with Epshiba.<br>In Coimbatore and online.</p>
+        <div class="actions">
+          <a class="pill solid" href="#contact">Start training <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <button id="play"><i aria-hidden="true"></i><span>Play story</span></button>
         </div>
-        <figure id="scene" aria-hidden="true">
-          <img loading="lazy" class="on" src="online.webp" alt="">
-          <img loading="lazy" src="home.webp" alt="">
-          <img loading="lazy" src="apartment.webp" alt="">
-          <img loading="lazy" src="strength.webp" alt="">
-          <img loading="lazy" src="outdoor.webp" alt="">
-        </figure>
       </div>
     </section>
 
-    <section id="process">
-      <small>How it works</small>
-      <h2>Your first session.</h2>
-      <div class="steps">
-        <article><b>01</b><h3>Share your goal</h3><p>Call or message me with what you’d like to work on and how you train today.</p></article>
-        <article><b>02</b><h3>Pick a setting</h3><p>Choose online or in person. We’ll confirm the location, timings and fees together.</p></article>
-        <article><b>03</b><h3>Train together</h3><p>We’ll walk through each movement, find your starting pace and plan what to practise next.</p></article>
+    <section id="coach" tabindex="-1" aria-labelledby="coach-title">
+      <div id="plate" aria-hidden="true"></div>
+      <div class="copy">
+        <small>Your coach</small>
+        <h2 id="coach-title">The first <em>rep</em></h2>
+        <p>I’m Epshiba, your coach at Elite Kinetics. What would you love to be able to do?</p>
+        <p>From your first push-up to a heavier lift, we’ll break your goal into movements you can practise and build on.</p>
+        <a class="line" href="#training">Find your training space <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
 
-    <section id="contact">
-      <div class="backdrop"></div>
-      <small>Contact</small>
-      <h2>Let’s train<span>.</span></h2>
-      <div class="contacts">
-        <article>Coach Epshiba<a href="tel:+918015091124">+91 80150 91124</a><a class="pill solid" href="tel:+918015091124">Call Epshiba <svg aria-hidden="true"><use href="#phone"/></svg></a></article>
-        <article>Elite Kinetics team<a href="tel:+919487248528">+91 94872 48528</a><a class="pill" id="whatsapp" href="https://wa.me/919487248528?text=Hi%20Elite%20Kinetics%2C%20I%27d%20like%20to%20train%20with%20Epshiba.">WhatsApp the team <svg aria-hidden="true"><use href="#arrow"/></svg></a></article>
+    <section id="training" tabindex="-1" aria-labelledby="training-title">
+      <div id="reel" aria-hidden="true">
+        <div class="shot chosen"><img src="stream.webp" alt=""></div>
+        <div class="shot"><img src="mat.webp" alt=""></div>
+        <div class="shot"><img src="studio.webp" alt=""></div>
+        <div class="shot"><img src="club.webp" alt=""></div>
+        <div class="shot"><img src="summit.webp" alt=""></div>
       </div>
-      <footer><div class="brand"><img width="60" height="30" src="mark.svg" alt=""><span>Elite<br>Kinetics</span></div><a href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+      <div class="copy">
+        <small>Choose a setting</small>
+        <h2 id="training-title">Your <em>space</em></h2>
+        <div id="settings">
+          <details open><summary>Online training</summary><div><p>Meet me on a live video call. Find a little floor space and set your camera where I can see your form.</p></div></details>
+          <details><summary>At home</summary><div><p>I’ll come to your home in Coimbatore. We can start with bodyweight exercises and the equipment you already have.</p></div></details>
+          <details><summary>Apartment gym</summary><div><p>We’ll use the weights and machines downstairs to build a routine you can repeat in your building’s gym.</p></div></details>
+          <details><summary>Commercial gym</summary><div><p>Choose a gym that welcomes outside trainers. We’ll work on your technique and add weight at your pace.</p></div></details>
+          <details><summary>Outdoors</summary><div><p>Let’s pick a spot in Coimbatore for strength work and conditioning in the open air.</p></div></details>
+        </div>
+      </div>
     </section>
+
+    <section id="process" tabindex="-1" aria-labelledby="process-title">
+      <div class="photo"><img src="run.webp" alt=""></div>
+      <div class="copy">
+        <small>Your first session</small>
+        <h2 id="process-title">Find your <em>pace</em></h2>
+        <ol>
+          <li><h3>Tell me your goal</h3><p>Call or message me about what you want to achieve and how you train today.</p></li>
+          <li><h3>Pick a time and place</h3><p>We’ll agree on a setting, a schedule and the fees before we meet.</p></li>
+          <li><h3>Move together</h3><p>We’ll try each movement, adjust your form and plan what to practise next.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="contact" tabindex="-1" aria-labelledby="contact-title">
+      <div class="photo"><img src="summit.webp" alt=""></div>
+      <div class="copy">
+        <small>Coimbatore &amp; online</small>
+        <h2 id="contact-title">Let's <em>train</em></h2>
+        <p>Ready for your first session? Call me directly or reach the Elite Kinetics team on WhatsApp.</p>
+        <div class="contacts">
+          <div><a class="pill solid" href="tel:+918015091124">Call Epshiba <svg aria-hidden="true"><use href="#phone"/></svg></a><a href="tel:+918015091124">+91 80150 91124</a></div>
+          <div><a class="pill" id="whatsapp" href="https://wa.me/919487248528?text=Hi%20Elite%20Kinetics%2C%20I%27d%20like%20to%20train%20with%20Epshiba.">WhatsApp team <svg aria-hidden="true"><use href="#arrow"/></svg></a><a href="tel:+919487248528">+91 94872 48528</a></div>
+        </div>
+      </div>
+    </section>
+    <canvas id="light" aria-hidden="true"></canvas>
   </main>
+  <footer>
+    <a id="next" href="#coach"><svg aria-hidden="true"><use href="#arrow"/></svg><span>Scroll to begin</span></a>
+    <button id="tour"><i aria-hidden="true"></i><span>Pause story</span></button>
+    <div class="rail" aria-label="Chapters">
+      <b aria-live="polite">01</b><div class="tracks"></div><span>05</span>
+    </div>
+    <div class="arrows">
+      <button aria-label="Previous chapter"><svg><use href="#arrow"/></svg></button>
+      <button aria-label="Next chapter"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
 </body>
 </html>
