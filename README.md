@@ -2,26 +2,22 @@
 
 [Visit the site](https://thrivikramrk.github.io/train-with-epshi/)
 
-A five-chapter personal training experience for Epshiba and Elite Kinetics in Coimbatore. GitHub Pages serves the root of the main branch. There is no build step.
+Personal training with Epshiba and Elite Kinetics in Coimbatore and online. GitHub Pages serves the root of main with no build step.
 
-## Preview
+## Local preview
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` in this folder and open [the local preview](http://127.0.0.1:8000/).
+Run `python3 -m http.server 8000 --bind 127.0.0.1` in this directory and open [the preview](http://127.0.0.1:8000/).
 
-## Experience
+## Layout and motion
 
-- Scroll or swipe vertically to travel through the scenes. The chapter controls, Page Up, Page Down and horizontal arrow keys move between stops.
-- Play story follows the same camera path over 37 seconds. Use pause or resume in the footer. Scrolling takes control of the camera.
-- Reduced motion and small viewports without sufficient height use the full text in normal document flow. Touch scrolling stays native on phones.
-- The mobile and desktop layouts are driven by the same timeline in site.js. The camera coordinates range from 0 to 4. The cues array sets the duration and positions of the guided journey.
-- plate.js projects a procedural weight plate into a transparent canvas. Its centre hole has a radius of 14% of the plate radius. Keep the end radius in the tunnel animation in sync with that measurement.
+The page scrolls vertically through the introduction, coach, training options and contact details. The middle sections briefly share a sticky viewport. The weight plate in plate.js is drawn as a projected cylinder with separate textures for its face and centre insert. Its centre opening has a radius of 14% of the plate radius. The zoom and photo reveal are coordinated in site.js.
 
-## Maintenance
+Play story follows the same vertical path. Use the pause control or scroll to take over. Reduced motion displays the same sections in normal document flow with a stationary plate. Touch scrolling stays native.
 
-The copy and business links are in index.html. Keep the order of training options and images inside the reel in sync. A selected setting can be passed into a WhatsApp draft. Visitors choose whether to send it. The site does not collect submissions.
+## Content and assets
 
-## Asset credits
+The contact numbers and five training options are in index.html. Selecting a setting prepares an enquiry for the Elite Kinetics WhatsApp link. Visitors decide whether to send it. The site has no submission backend.
 
-The campaign photographs are AI-generated illustrations. The athlete is a model for the campaign, not a verified likeness of the coach. The link preview uses the hero artwork.
+The opening portrait and social preview are AI-assisted adaptations of the supplied Elite Kinetics poster. Additional photography comes from Unsplash under the [Unsplash License](https://unsplash.com/license). The [barbell lift](https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5) and [training partners](https://images.unsplash.com/photo-1517836357463-d25dfeac3438) images are encoded locally as WebP.
 
-[Anton](anton.txt), [Manrope](manrope.txt) and [Water Brush](brush.txt) are self-hosted under their respective SIL Open Font Licenses. [Lenis](lenis-LICENSE.txt) is provided under the MIT License.
+[Anton](anton.txt) and [Manrope](manrope.txt) are self-hosted under the SIL Open Font License. [Lenis](lenis-LICENSE.txt) is provided under the MIT License.
